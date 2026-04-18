@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gogo Basket — Carry the Culture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #F5A623;
+      --gold-light: #FFD07A;
+      --gold-dark: #C97E00;
+      --deep: #120D00;
+      --deep2: #1E1500;
+      --warm: #FFF8EE;
+      --cream: #FAF3E8;
+      --earth: #8B4513;
+      --text: #1C1008;
+      --muted: #7A6850;
+      --border: rgba(245,166,35,0.18);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; }
+
+    /* ─── CUSTOM CURSOR ─── */
+    .cursor { width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:multiply; }
+    .cursor-ring { width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.18s ease;opacity:0.6; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 3rem;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(250,243,232,0.96);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border), 0 8px 32px rgba(0,0,0,0.06);
+    }
+    .nav-logo img { height: 50px; width: auto; transition: filter 0.3s; }
+    .nav-links { display: flex; gap: 2.2rem; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: #fff; font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s; position: relative; padding-bottom: 3px;
+    }
+    nav.scrolled .nav-links a { color: var(--text); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1.5px; background: var(--gold);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--deep); border: none;
+      padding: 0.62rem 1.5rem; border-radius: 999px; font-weight: 800;
+      font-size: 0.78rem; letter-spacing: 0.08em; cursor: pointer;
+      text-decoration: none; text-transform: uppercase;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,0.5); background: var(--gold-light); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .nav-hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; display: block; }
+    nav.scrolled .nav-hamburger span { background: var(--text); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; height: 100vh; min-height: 640px;
+      overflow: hidden; display: flex; align-items: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(18,13,0,0.82) 0%, rgba(18,13,0,0.45) 50%, rgba(18,13,0,0.2) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 5rem; max-width: 760px;
+      animation: heroFadeUp 1.2s ease both;
+    }
+    @keyframes heroFadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.4);
+      border-radius: 999px; padding: 0.4rem 1.1rem;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em;
+      color: var(--gold-light); text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      font-weight: 900; line-height: 0.95;
+      color: #fff; margin-bottom: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); display: block; }
+    .hero-sub {
+      font-size: 1.08rem; color: rgba(255,255,255,0.72); line-height: 1.8;
+      max-width: 460px; margin-bottom: 2.8rem; font-weight: 400;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--deep);
+      padding: 1rem 2.2rem; border-radius: 999px;
+      font-weight: 800; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; transition: transform 0.25s, box-shadow 0.25s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(245,166,35,0.5); }
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,0.45); color: #fff;
+      padding: 1rem 2.2rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.25s; backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.06);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.15); border-color: #fff; transform: translateY(-2px); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(255,255,255,0.5); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    .hero-scroll::after { content: '↓'; font-size: 1.1rem; }
+    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      background: var(--gold); padding: 0.9rem 0; overflow: hidden; position: relative; z-index: 3;
+    }
+    .marquee-track {
+      display: flex; white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--deep);
+      padding: 0 2.2rem; flex-shrink: 0;
+    }
+    .marquee-dot { color: rgba(26,18,0,0.35); }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ─── SECTION COMMONS ─── */
+    .section-eyebrow {
+      font-size: 0.68rem; font-weight: 900; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-eyebrow::before, .section-eyebrow::after { content: '✦'; opacity: 0.7; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 900; line-height: 1.05; letter-spacing: -0.01em;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-body { color: var(--muted); line-height: 1.85; font-size: 0.97rem; max-width: 540px; margin-top: 1rem; }
+
+    /* ─── LIFESTYLE ─── */
+    .lifestyle { padding: 8rem 3rem; background: var(--cream); }
+    .lifestyle-header { text-align: center; margin-bottom: 5rem; }
+    .lifestyle-header .section-body { margin-left: auto; margin-right: auto; }
+
+    .lifestyle-bento {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-rows: 340px 320px;
+      gap: 1rem; max-width: 1240px; margin: 0 auto;
+    }
+    .bento-card {
+      position: relative; border-radius: 22px; overflow: hidden; cursor: pointer;
+      background: #111;
+    }
+    .bento-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease, filter 0.4s ease;
+      filter: brightness(0.95);
+    }
+    .bento-card:hover img { transform: scale(1.07); filter: brightness(1); }
+    .bento-card.span-col { grid-column: span 1; grid-row: span 2; }
+    .bento-card.span-row { grid-column: span 2; }
+    .bento-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.8rem 1.6rem;
+      background: linear-gradient(to top, rgba(18,13,0,0.82) 0%, transparent 100%);
+      transform: translateY(6px); transition: transform 0.35s ease;
+    }
+    .bento-card:hover .bento-overlay { transform: translateY(0); }
+    .bento-tag {
+      font-size: 0.62rem; font-weight: 900; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem;
+    }
+    .bento-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; color: #fff; line-height: 1.2;
+    }
+    .bento-card.span-col .bento-overlay h3 { font-size: 1.7rem; }
+
+    /* ─── PHILOSOPHY ─── */
+    .philosophy {
+      background: var(--deep); color: #fff;
+      padding: 9rem 3rem; position: relative; overflow: hidden;
+    }
+    .philosophy::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 28rem; line-height: 1; color: rgba(245,166,35,0.04);
+      position: absolute; top: -4rem; left: -1rem; pointer-events: none;
+      font-style: italic;
+    }
+    .philosophy-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .philosophy-text .section-eyebrow { color: var(--gold); }
+    .philosophy-text .section-title { color: #fff; }
+    .philosophy-text .section-body { color: rgba(255,255,255,0.58); margin-bottom: 1.2rem; max-width: 100%; }
+    .phil-quote {
+      margin-top: 2.8rem; padding: 2rem 2rem; border-radius: 18px;
+      background: rgba(245,166,35,0.07); border: 1px solid rgba(245,166,35,0.15);
+      position: relative;
+    }
+    .phil-quote::before {
+      content: '❝'; position: absolute; top: -0.8rem; left: 1.5rem;
+      font-size: 2rem; color: var(--gold); background: var(--deep); padding: 0 0.3rem;
+      line-height: 1;
+    }
+    .phil-quote blockquote {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.2rem; color: var(--gold-light); line-height: 1.55;
+    }
+    .phil-quote cite { display: block; margin-top: 0.8rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; color: rgba(255,255,255,0.3); text-transform: uppercase; font-style: normal; }
+    .philosophy-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+    }
+    .philosophy-visual img { border-radius: 18px; object-fit: cover; width: 100%; transition: transform 0.5s; }
+    .philosophy-visual img:hover { transform: scale(1.03); }
+    .philosophy-visual img:first-child { grid-column: span 2; height: 280px; }
+    .philosophy-visual img:not(:first-child) { height: 190px; }
+
+    /* ─── PRODUCTS ─── */
+    .products { padding: 8rem 3rem; background: var(--warm); }
+    .products-header { text-align: center; margin-bottom: 5rem; }
+    .products-header .section-body { margin-left: auto; margin-right: auto; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem; max-width: 1200px; margin: 0 auto;
+    }
+    .product-card {
+      background: #fff; border-radius: 22px; overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .product-card:hover { transform: translateY(-10px); box-shadow: 0 28px 60px rgba(0,0,0,0.11); }
+    .product-img-wrap { position: relative; overflow: hidden; }
+    .product-img-wrap img {
+      width: 100%; height: 300px; object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+    .product-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--gold); color: var(--deep);
+      font-size: 0.6rem; font-weight: 900; letter-spacing: 0.16em;
+      text-transform: uppercase; padding: 0.28rem 0.8rem; border-radius: 999px;
+    }
+    .product-body { padding: 1.6rem 1.6rem 1.8rem; }
+    .product-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem; font-weight: 700; margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .product-body p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.4rem; }
+    .product-enquire {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.76rem; font-weight: 800; color: var(--earth);
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+      padding-bottom: 2px; border-bottom: 1.5px solid rgba(139,69,19,0.35);
+      transition: color 0.2s, border-color 0.2s, gap 0.2s;
+    }
+    .product-enquire:hover { color: var(--gold-dark); border-color: var(--gold-dark); gap: 0.7rem; }
+
+    /* ─── FULL CTA BANNER ─── */
+    .banner {
+      position: relative; height: 560px; overflow: hidden;
+    }
+    .banner img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center 35%;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .banner:hover img { transform: scale(1.08); }
+    .banner-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(18,13,0,0.78) 0%, rgba(18,13,0,0.3) 60%, transparent 100%);
+      display: flex; align-items: center; padding: 0 6rem;
+    }
+    .banner-text { max-width: 520px; color: #fff; }
+    .banner-text .section-eyebrow { color: var(--gold); margin-bottom: 1.2rem; }
+    .banner-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; line-height: 1.0; margin-bottom: 1.2rem; color: #fff;
+    }
+    .banner-text p { color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 2.2rem; font-size: 1rem; }
+
+    /* ─── STORY ─── */
+    .story { padding: 9rem 3rem; background: var(--cream); }
+    .story-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center;
+    }
+    .story-collage {
+      position: relative; height: 600px;
+    }
+    .story-collage img {
+      position: absolute; border-radius: 22px; object-fit: cover;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.16);
+      transition: transform 0.4s ease;
+    }
+    .story-collage img:hover { transform: scale(1.03) rotate(0.5deg); }
+    .story-collage img:nth-child(1) { width: 72%; height: 72%; top: 0; left: 0; z-index: 2; }
+    .story-collage img:nth-child(2) { width: 58%; height: 52%; bottom: 0; right: 0; z-index: 3; border: 5px solid var(--cream); }
+    .story-collage::before {
+      content: ''; position: absolute; width: 70%; height: 70%;
+      top: 8%; left: 8%; border-radius: 22px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      opacity: 0.08; z-index: 1;
+    }
+    .story-text .section-title { margin-bottom: 1.5rem; }
+    .story-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1rem; font-size: 0.97rem; }
+    .story-pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1rem; margin-top: 3rem;
+    }
+    .pillar {
+      padding: 1.4rem 1rem; background: var(--warm); border-radius: 18px;
+      text-align: center; border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pillar:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .pillar-icon { font-size: 1.6rem; margin-bottom: 0.5rem; display: block; }
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900; color: var(--gold); display: block;
+    }
+    .pillar-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      background: var(--deep2); padding: 9rem 3rem; position: relative; overflow: hidden;
+    }
+    .contact::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(245,166,35,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .contact-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .contact-text .section-eyebrow { color: var(--gold); }
+    .contact-text .section-title { color: #fff; }
+    .contact-text p { color: rgba(255,255,255,0.55); line-height: 1.85; margin-top: 1rem; font-size: 0.97rem; }
+    .contact-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(245,166,35,0.15);
+      border-radius: 28px; padding: 3rem; backdrop-filter: blur(10px);
+    }
+    .contact-location {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 2.5rem; padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .loc-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .loc-text span:first-child { display: block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+    .loc-text span:last-child { color: rgba(255,255,255,0.75); font-weight: 600; font-size: 0.92rem; }
+    .contact-btns { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-phone {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--gold); color: var(--deep);
+      padding: 1.1rem 1.8rem; border-radius: 16px;
+      text-decoration: none; font-weight: 800; font-size: 1.12rem;
+      letter-spacing: 0.02em; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-phone:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(245,166,35,0.4); }
+    .contact-phone .phone-icon {
+      width: 40px; height: 40px; background: rgba(18,13,0,0.15); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-phone-meta { display: flex; flex-direction: column; }
+    .contact-phone-meta span:first-child { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
+    .contact-phone-meta span:last-child { font-size: 1.1rem; font-weight: 800; }
+    .contact-whatsapp {
+      display: flex; align-items: center; gap: 1rem;
+      background: #128C7E; color: #fff;
+      padding: 1.1rem 1.8rem; border-radius: 16px;
+      text-decoration: none; font-weight: 800; font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(18,140,126,0.45); }
+    .contact-whatsapp .wa-icon {
+      width: 40px; height: 40px; background: rgba(255,255,255,0.15); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .contact-whatsapp-meta { display: flex; flex-direction: column; }
+    .contact-whatsapp-meta span:first-child { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.65; }
+    .contact-whatsapp-meta span:last-child { font-size: 1rem; font-weight: 700; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--deep); padding: 3.5rem 3rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    }
+    .footer-logo img { height: 54px; filter: brightness(0) invert(1); opacity: 0.7; }
+    .footer-links {
+      display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-divider { width: 48px; height: 1px; background: rgba(245,166,35,0.3); }
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.2); letter-spacing: 0.06em; text-align: center; }
+
+    /* ─── MOBILE MENU ─── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 600;
+      background: var(--deep); flex-direction: column;
+      justify-content: center; align-items: center; gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
+      color: #fff; text-decoration: none; transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 1.8rem; right: 2.5rem;
+      font-size: 1.8rem; cursor: pointer; color: rgba(255,255,255,0.6);
+      background: none; border: none; transition: color 0.2s;
+    }
+    .mobile-close:hover { color: var(--gold); }
+
+    /* ─── REVEAL ANIMATIONS ─── */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1000px) {
+      .philosophy-inner, .story-inner, .contact-inner { grid-template-columns: 1fr; gap: 4rem; }
+      .lifestyle-bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .bento-card.span-col { grid-column: span 2; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0.9rem 1.5rem; }
+      .hero-content { padding: 0 1.8rem; }
+      .lifestyle, .products, .story, .contact, .philosophy { padding: 5rem 1.5rem; }
+      .banner-overlay { padding: 0 2rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .lifestyle-bento { grid-template-columns: 1fr; }
+      .bento-card.span-col { grid-column: span 1; }
+      .story-collage { height: 360px; }
+      .contact-card { padding: 2rem 1.5rem; }
+    }
+    @media (max-width: 540px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .story-pillars { grid-template-columns: 1fr 1fr; }
+      .banner { height: 480px; }
+      .banner-overlay { background: linear-gradient(to top, rgba(18,13,0,0.88) 0%, rgba(18,13,0,0.4) 100%); align-items: flex-end; padding: 2.5rem 1.5rem; }
+      .contact-phone-meta span:last-child { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="toggleMenu()">✕</button>
+    <a href="#lifestyle" onclick="toggleMenu()">The Life</a>
+    <a href="#collection" onclick="toggleMenu()">Collection</a>
+    <a href="#story" onclick="toggleMenu()">Our Story</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="nav-logo">
+      <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/35cafbdfa_IMG_9137.png" alt="Gogo Basket" />
+    </div>
+    <div class="nav-links">
+      <a href="#lifestyle">The Life</a>
+      <a href="#collection">Collection</a>
+      <a href="#story">Our Story</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get Yours ✦</a>
+    <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/73af744fb_IMG_9068.jpeg" alt="Gogo Basket lifestyle" />
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">✦ Handwoven · Johannesburg · African Heritage</div>
+      <h1>Carry<br>the<br><em>Culture.</em></h1>
+      <p class="hero-sub">Every basket tells a story. Woven by hand, carried with pride — Gogo Basket is not just something you hold. It's who you are.</p>
+      <div class="hero-btns">
+        <a href="#collection" class="btn-primary">Explore the Collection ↓</a>
+        <a href="#story" class="btn-ghost">Meet Gogo</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Handwoven with Love</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Carry the Culture</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Born in Africa</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Made for Queens</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Johannesburg · South Africa</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Every Basket Tells a Story</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">One of a Kind</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Handwoven with Love</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Carry the Culture</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Born in Africa</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Made for Queens</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Johannesburg · South Africa</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">Every Basket Tells a Story</span><span class="marquee-dot"> ✦ </span>
+      <span class="marquee-item">One of a Kind</span><span class="marquee-dot"> ✦ </span>
+    </div>
+  </div>
+
+  <!-- LIFESTYLE -->
+  <section class="lifestyle" id="lifestyle">
+    <div class="lifestyle-header reveal">
+      <div class="section-eyebrow">The Gogo Life</div>
+      <h2 class="section-title">It's not a bag.<br><em>It's a statement.</em></h2>
+      <p class="section-body">From city streets to golden savannahs — wherever life takes you, your basket goes with you. Full of colour, spirit, and unapologetic African joy.</p>
+    </div>
+    <div class="lifestyle-bento">
+      <div class="bento-card span-col reveal">
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/d5de838ba_IMG_9067.jpeg" alt="Bold women on horses" />
+        <div class="bento-overlay">
+          <div class="bento-tag">✦ Bold & Free</div>
+          <h3>She rides on her own terms.</h3>
+        </div>
+      </div>
+      <div class="bento-card reveal">
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/3006f624e_IMG_9136.jpeg" alt="Women at the mall" />
+        <div class="bento-overlay">
+          <div class="bento-tag">✦ City Soul</div>
+          <h3>Style that stops traffic.</h3>
+        </div>
+      </div>
+      <div class="bento-card reveal">
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/93c7bc61c_IMG_9135.jpeg" alt="Couple with basket" />
+        <div class="bento-overlay">
+          <div class="bento-tag">✦ Effortless</div>
+          <h3>The one you carry to love.</h3>
+        </div>
+      </div>
+      <div class="bento-card span-row reveal">
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/7cab94930_IMG_9065.jpeg" alt="Women with baskets in city" />
+        <div class="bento-overlay">
+          <div class="bento-tag">✦ The Movement</div>
+          <h3>Riding into a new era of African style.</h3>
+        </div>
+      </div>
+      <div class="bento-card reveal">
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/5224e7368_IMG_9134.jpeg" alt="Luxury laundry basket" />
+        <div class="bento-overlay">
+          <div class="bento-tag">✦ Home Luxe</div>
+          <h3>Beauty that lives in your space.</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy">
+    <div class="philosophy-inner">
+      <div class="philosophy-text reveal">
+        <div class="section-eyebrow">Our Philosophy</div>
+        <h2 class="section-title">We don't sell bags.<br>We sell <em>belonging.</em></h2>
+        <p class="section-body">The greatest luxury brands in the world never talk about their products. They talk about the life. The feeling. The identity of someone who chooses to carry theirs.</p>
+        <p class="section-body" style="margin-top:0.8rem;">Gogo Basket is the same. When you carry one, you're not just holding a handwoven basket — you're carrying generations of skill, culture, and African pride.</p>
+        <div class="phil-quote">
+          <blockquote>"A woman with a Gogo Basket doesn't follow fashion. She is fashion."</blockquote>
+          <cite>— The Gogo Basket Way</cite>
+        </div>
+      </div>
+      <div class="philosophy-visual reveal">
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/47762c535_IMG_9066.jpeg" alt="Lifestyle" />
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/5224e7368_IMG_9134.jpeg" alt="Lifestyle" />
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/7cab94930_IMG_9065.jpeg" alt="Lifestyle" />
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="products" id="collection">
+    <div class="products-header reveal">
+      <div class="section-eyebrow">The Collection</div>
+      <h2 class="section-title">Each one is <em>one of a kind.</em></h2>
+      <p class="section-body">Handwoven. Never mass-produced. Every basket is unique — just like the woman who carries it. Enquire to find yours.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/2133a58d6_IMG_9048.jpg" alt="Coastal Tote" />
+          <div class="product-badge">Signature</div>
+        </div>
+        <div class="product-body">
+          <h3>The Coastal Tote</h3>
+          <p>Natural weave kissed with ocean teal. Take it to the beach, the market, or wherever the day leads.</p>
+          <a href="tel:+27638682436" class="product-enquire">Enquire Now →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/dd7e3db8c_IMG_9050.jpg" alt="Indigo Weave" />
+          <div class="product-badge">Statement</div>
+        </div>
+        <div class="product-body">
+          <h3>The Indigo Weave</h3>
+          <p>Bold blue chevron on natural straw. A piece that commands the room before you even say a word.</p>
+          <a href="tel:+27638682436" class="product-enquire">Enquire Now →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/41defb871_IMG_9049.jpg" alt="Monochrome Edit" />
+          <div class="product-badge">Classic</div>
+        </div>
+        <div class="product-body">
+          <h3>The Monochrome Edit</h3>
+          <p>Black and cream herringbone. For the woman who lets her presence speak louder than her colour palette.</p>
+          <a href="tel:+27638682436" class="product-enquire">Enquire Now →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/0c0bc5748_IMG_9046.jpg" alt="Azure Carry" />
+          <div class="product-badge">Everyday</div>
+        </div>
+        <div class="product-body">
+          <h3>The Azure Carry</h3>
+          <p>Vivid blue herringbone meets natural handles. Your everyday companion with extraordinary presence.</p>
+          <a href="tel:+27638682436" class="product-enquire">Enquire Now →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/71c0aa4d7_IMG_9045.jpg" alt="Joy Basket" />
+          <div class="product-badge">Festival</div>
+        </div>
+        <div class="product-body">
+          <h3>The Joy Basket</h3>
+          <p>A celebration of colour in every thread. When life is good, your basket should show it.</p>
+          <a href="tel:+27638682436" class="product-enquire">Enquire Now →</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/a53156b06_IMG_9041.jpg" alt="Home Vessel" />
+          <div class="product-badge">Home</div>
+        </div>
+        <div class="product-body">
+          <h3>The Home Vessel</h3>
+          <p>A lidded storage basket that turns any room into a sanctuary. Beauty that serves a purpose.</p>
+          <a href="tel:+27638682436" class="product-enquire">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER -->
+  <div class="banner">
+    <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/47762c535_IMG_9066.jpeg" alt="Gogo Basket movement" />
+    <div class="banner-overlay">
+      <div class="banner-text">
+        <div class="section-eyebrow">The Movement</div>
+        <h2>Riding into a new era.</h2>
+        <p>Gogo Basket is more than a product. It's a cultural movement — celebrating African women, African craft, and the audacity to live beautifully.</p>
+        <a href="#contact" class="btn-primary">Be Part of It ✦</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="story-inner">
+      <div class="story-collage reveal">
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/d5de838ba_IMG_9067.jpeg" alt="Gogo story" />
+        <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/3006f624e_IMG_9136.jpeg" alt="Gogo lifestyle" />
+      </div>
+      <div class="story-text reveal">
+        <div class="section-eyebrow">The Story</div>
+        <h2 class="section-title">Born from<br><em>a grandmother's hands.</em></h2>
+        <p>Gogo Basket started with one woman, one vision, and decades of wisdom. Our Gogo has been weaving and sourcing the finest handcrafted baskets long before it was fashionable.</p>
+        <p>She knows that true beauty is never manufactured in a factory. It's woven — thread by thread — with intention, patience, and love.</p>
+        <p>Every basket we carry is a tribute to that heritage. Sourced from skilled artisans, sold with pride — right here in Johannesburg, South Africa.</p>
+        <div class="story-pillars">
+          <div class="pillar">
+            <span class="pillar-icon">🧺</span>
+            <span class="pillar-num">100%</span>
+            <span class="pillar-label">Handwoven</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">✨</span>
+            <span class="pillar-num">∞</span>
+            <span class="pillar-label">Unique Pieces</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">🌍</span>
+            <span class="pillar-num">♥</span>
+            <span class="pillar-label">African Soul</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-text reveal">
+        <div class="section-eyebrow">Get in Touch</div>
+        <h2 class="section-title">Ready to<br><em>carry yours?</em></h2>
+        <p>Give Gogo a call or drop a WhatsApp. No fuss — just beautiful, handwoven baskets delivered with love from Johannesburg.</p>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-location">
+          <div class="loc-icon">📍</div>
+          <div class="loc-text">
+            <span>Based in</span>
+            <span>Johannesburg, South Africa</span>
+          </div>
+        </div>
+        <div class="contact-btns">
+          <a href="tel:+27638682436" class="contact-phone">
+            <div class="phone-icon">📞</div>
+            <div class="contact-phone-meta">
+              <span>Call Gogo</span>
+              <span>+27 (063) 868-2436</span>
+            </div>
+          </a>
+          <a href="https://wa.me/27638682436?text=Hi%20Gogo!%20I%27d%20love%20to%20enquire%20about%20your%20baskets%20%F0%9F%A7%BA" target="_blank" class="contact-whatsapp">
+            <div class="wa-icon">💬</div>
+            <div class="contact-whatsapp-meta">
+              <span>Message on</span>
+              <span>WhatsApp Gogo</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img src="https://media.base44.com/images/public/69e0db87d6edaefff72b3269/35cafbdfa_IMG_9137.png" alt="Gogo Basket" />
+    </div>
+    <div class="footer-links">
+      <a href="#lifestyle">The Life</a>
+      <a href="#collection">Collection</a>
+      <a href="#story">Our Story</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">© 2026 Gogo Basket · Handwoven in Africa · Carried by Queens · Johannesburg, South Africa</p>
+  </footer>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+    (function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+    document.querySelectorAll('a,button,.product-card,.bento-card').forEach(el => {
+      el.addEventListener('mouseenter', ()=>{ ring.style.transform='translate(-50%,-50%) scale(1.8)'; ring.style.opacity='0.35'; cursor.style.transform='translate(-50%,-50%) scale(0.5)'; });
+      el.addEventListener('mouseleave', ()=>{ ring.style.transform='translate(-50%,-50%) scale(1)'; ring.style.opacity='0.6'; cursor.style.transform='translate(-50%,-50%) scale(1)'; });
+    });
+    // Hide cursor on mobile
+    if ('ontouchstart' in window) { cursor.style.display='none'; ring.style.display='none'; }
+
+    // Nav scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+
+    // Mobile menu
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), 80);
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => revealObs.observe(el));
+  </script>
+</body>
+</html>
